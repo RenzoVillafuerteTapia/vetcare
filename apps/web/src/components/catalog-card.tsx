@@ -74,9 +74,9 @@ export function CatalogCard({
     </div>
   );
   const body = (
-    <div className="grid gap-1 p-3">
+    <div className="grid min-w-0 content-start gap-1 p-3">
       {chips.length > 0 ? (
-        <div className="flex h-5 flex-wrap gap-1 overflow-hidden">
+        <div className="flex h-5 min-w-0 flex-wrap gap-1 overflow-hidden">
           {chips.map((chip) => (
             <span
               key={chip.label}
@@ -90,21 +90,30 @@ export function CatalogCard({
           ))}
         </div>
       ) : null}
-      <h3 className="truncate text-sm leading-5 font-semibold text-foreground" title={title}>
+      {/* Dos líneas reservadas: los nombres largos se leen completos y las tarjetas de una
+          fila quedan alineadas. */}
+      <h3
+        className="line-clamp-2 min-h-10 text-sm leading-5 font-semibold [overflow-wrap:anywhere] text-foreground"
+        title={title}
+      >
         {title}
       </h3>
       {highlight || secondary ? (
-        <p className="flex items-baseline gap-x-2 truncate">
+        <p className="flex min-w-0 flex-wrap items-baseline gap-x-2">
           {highlight ? (
-            <span className="truncate text-base font-bold text-primary">{highlight}</span>
+            <span className="max-w-full truncate text-base font-bold text-primary">
+              {highlight}
+            </span>
           ) : null}
-          {secondary ? <span className="text-xs text-muted-foreground">{secondary}</span> : null}
+          {secondary ? (
+            <span className="max-w-full truncate text-xs text-muted-foreground">{secondary}</span>
+          ) : null}
         </p>
       ) : null}
       {footer ? (
         <p
           className={cn(
-            "truncate text-xs font-semibold",
+            "line-clamp-2 text-xs font-semibold [overflow-wrap:anywhere]",
             footerTone === "ok" && "text-success",
             footerTone === "warn" && "text-destructive",
             footerTone === "muted" && "text-muted-foreground",
@@ -116,7 +125,7 @@ export function CatalogCard({
     </div>
   );
   const shell = cn(
-    "group grid content-start overflow-hidden rounded-3xl border border-border/70 bg-card transition-shadow hover:shadow-md",
+    "group grid h-full min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-3xl border border-border/70 bg-card transition-shadow hover:shadow-md",
     className,
   );
 
@@ -146,13 +155,14 @@ export function CatalogCard({
   );
 }
 
-/** Rejilla compacta: 2 columnas en el teléfono, hasta 6 en pantallas anchas (12 por página
- * caben en una pantalla de laptop sin desplazarse). */
+/** Rejilla compacta: las columnas dependen del ancho real del contenido (no de la ventana, que
+ * incluye la barra lateral), con tarjetas de al menos 10rem: 2 en el teléfono y hasta 6 o más
+ * en pantallas anchas. */
 export function CatalogGrid({ label, children }: { label: string; children: ReactNode }) {
   return (
     <ul
       aria-label={label}
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+      className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-3"
     >
       {children}
     </ul>

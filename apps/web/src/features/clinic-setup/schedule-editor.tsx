@@ -19,7 +19,13 @@ export function ScheduleEditor({ value, onChange, error, emptyLabel }: ScheduleE
     onChange(value.map((entry, i) => (i === index ? { ...entry, ...patch } : entry)));
 
   return (
-    <fieldset className="grid gap-3" aria-describedby={error ? "schedule-error" : undefined}>
+    // Contenedor: las columnas dependen del ancho de la tarjeta (a veces a media pantalla), no de la
+    // ventana. Angosto: todo apilado; medio: día | franjas, con las acciones debajo; ancho: tres
+    // columnas.
+    <fieldset
+      className="@container grid min-w-0 gap-3"
+      aria-describedby={error ? "schedule-error" : undefined}
+    >
       <legend className="sr-only">Horario semanal</legend>
       <ul className="grid gap-1">
         {WEEKDAYS.map((day, weekday) => {
@@ -29,10 +35,10 @@ export function ScheduleEditor({ value, onChange, error, emptyLabel }: ScheduleE
           return (
             <li
               key={day}
-              className="grid gap-1.5 rounded-2xl bg-sidebar px-3 py-1.5 sm:grid-cols-[6rem_1fr_auto] sm:items-start"
+              className="grid gap-x-3 gap-y-1.5 rounded-2xl bg-sidebar px-3 py-2 @md:grid-cols-[6rem_minmax(0,1fr)] @md:items-start @2xl:grid-cols-[6rem_minmax(0,1fr)_auto]"
             >
-              <span className="pt-2 text-sm font-semibold">{day}</span>
-              <div className="grid gap-2">
+              <span className="text-sm font-semibold @md:pt-2">{day}</span>
+              <div className="grid min-w-0 gap-2">
                 {ranges.length === 0 ? (
                   <span className="pt-2 text-sm text-muted-foreground">{emptyLabel}</span>
                 ) : null}
@@ -44,7 +50,7 @@ export function ScheduleEditor({ value, onChange, error, emptyLabel }: ScheduleE
                       aria-label={`${day}, franja ${position + 1}, inicio`}
                       value={entry.start}
                       onChange={(event) => update(index, { start: event.target.value })}
-                      className="h-9 w-28"
+                      className="h-9 w-28 min-w-0"
                     />
                     <span aria-hidden className="text-muted-foreground">
                       a
@@ -55,15 +61,18 @@ export function ScheduleEditor({ value, onChange, error, emptyLabel }: ScheduleE
                       aria-label={`${day}, franja ${position + 1}, fin`}
                       value={entry.end}
                       onChange={(event) => update(index, { end: event.target.value })}
-                      className="h-9 w-28"
+                      className="h-9 w-28 min-w-0"
                     />
                     {entry.end === "00:00" ? (
-                      <span className="text-xs text-muted-foreground">(medianoche)</span>
+                      <span className="hidden shrink-0 text-xs text-muted-foreground @sm:inline">
+                        (medianoche)
+                      </span>
                     ) : null}
                     <Button
                       type="button"
                       variant="ghost"
                       size="icon"
+                      className="shrink-0"
                       aria-label={`Quitar la franja ${position + 1} del ${day.toLowerCase()}`}
                       onClick={() => onChange(value.filter((_, i) => i !== index))}
                     >
@@ -72,7 +81,7 @@ export function ScheduleEditor({ value, onChange, error, emptyLabel }: ScheduleE
                   </div>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 @md:col-start-2 @2xl:col-start-auto @2xl:justify-end">
                 <Button
                   type="button"
                   variant="ghost"

@@ -140,7 +140,7 @@ function HolidaysCard({ calendar }: { calendar: Calendar }) {
         <CardTitle>Feriados</CardTitle>
         <CardDescription>Los feriados cierran la sede todo el día.</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-5">
+      <CardContent className="@container grid min-w-0 gap-5">
         {generalError ? (
           <Alert variant="destructive">
             <CircleAlert aria-hidden />
@@ -154,9 +154,9 @@ function HolidaysCard({ calendar }: { calendar: Calendar }) {
             {calendar.holidays.map((holiday) => (
               <li
                 key={holiday.day}
-                className="flex items-center justify-between gap-2 rounded-2xl bg-sidebar px-4 py-2 text-sm"
+                className="flex min-w-0 items-center justify-between gap-2 rounded-2xl bg-sidebar px-4 py-2 text-sm"
               >
-                <span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   <span className="font-semibold">{holiday.name}</span>
                   <span className="text-muted-foreground"> · {formatDay(holiday.day)}</span>
                 </span>
@@ -174,13 +174,18 @@ function HolidaysCard({ calendar }: { calendar: Calendar }) {
           </ul>
         )}
         <form
-          className="grid gap-4 sm:grid-cols-[11rem_1fr_auto] sm:items-start"
+          className="grid gap-4 @md:grid-cols-[11rem_minmax(0,1fr)] @md:items-start @xl:grid-cols-[11rem_minmax(0,1fr)_auto]"
           noValidate
           onSubmit={handleSubmit((values) => add.mutate(values))}
         >
           <FormField label="Fecha" type="date" error={errors.day?.message} {...register("day")} />
           <FormField label="Nombre" error={errors.name?.message} {...register("name")} />
-          <Button type="submit" variant="outline" className="sm:mt-6" disabled={add.isPending}>
+          <Button
+            type="submit"
+            variant="outline"
+            className="justify-self-start @md:col-start-2 @xl:col-start-auto @xl:mt-6"
+            disabled={add.isPending}
+          >
             {add.isPending ? (
               <LoaderCircle className="animate-spin" aria-hidden />
             ) : (
@@ -208,7 +213,7 @@ export function CalendarPage() {
     return <ErrorState error={calendar.error} onRetry={() => void calendar.refetch()} />;
   }
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-2">
+    <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
       <OpeningHoursCard calendar={calendar.data} />
       <HolidaysCard calendar={calendar.data} />
     </div>

@@ -377,7 +377,7 @@ describe("detalle y estados de una cita", () => {
     );
     renderApp("/agenda", api.fetch);
 
-    expect(await screen.findByText("· Rosa Quispe Mamani")).toBeInTheDocument();
+    expect(await screen.findByText("Rosa Quispe Mamani")).toBeInTheDocument();
     const dialog = within(await open());
     expect(await dialog.findByRole("link", { name: "Rosa Quispe Mamani" })).toHaveAttribute(
       "href",

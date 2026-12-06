@@ -65,7 +65,7 @@ export function PetsPage() {
   const pages = pets.data ? Math.max(1, Math.ceil(pets.data.total / PAGE_SIZE)) : 1;
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex flex-col md:h-full md:min-h-[36rem]">
       <PageHeader
         title="Mascotas"
         description="Todas las mascotas con su foto y sus responsables. Se registran desde la ficha del cliente."
@@ -121,7 +121,7 @@ export function PetsPage() {
         </EmptyState>
       ) : (
         <>
-          <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-1">
+          <div className="-mx-1 px-1 pb-1 md:min-h-0 md:flex-1 md:overflow-y-auto">
             <CatalogGrid label="Mascotas">
               {pets.data.items.map((pet) => (
                 <li key={pet.id}>

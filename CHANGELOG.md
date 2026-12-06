@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+### Corregido
+
+- Web: ningún contenido se sale de su caja ni se corta en teléfono, tablet o laptop. Las tarjetas de Inventario, Clientes y Mascotas ajustan sus columnas al ancho real del contenido (sin contar la barra lateral) y muestran completos el precio, el nombre y el correo; la rejilla ya no se reduce a una franja en ventanas bajas y en el teléfono se desplaza toda la página. El horario semanal y los feriados se acomodan al ancho de su tarjeta (antes desbordaban la página en tablet), los recursos de la agenda no se salen de su tarjeta y el panel de inicio ya no se desborda en el teléfono.
+- Web: en la agenda, las citas simultáneas van lado a lado en vez de taparse; las de 15 minutos tienen alto para leerse, la mascota y el servicio van en una línea y el responsable en otra, y las filas llenan el alto del panel.
+
 ## [0.2.0] - 2026-11-14
 
 Fase 2 completa y casi toda la fase 3: configuración de la clínica, clientes y mascotas, agenda sin conflictos, seguimiento en vivo de baños y cirugías y avisos push. Se adelantan inventario, cobros registrados y ganancias. La app móvil se rediseña. Queda pendiente el envío en tiempo real por SSE (hoy se actualiza cada 10 s).

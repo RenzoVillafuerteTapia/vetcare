@@ -154,15 +154,15 @@ export function HomePage() {
                     key={a.id}
                     className="flex items-center gap-3 rounded-2xl bg-sidebar px-3 py-2"
                   >
-                    <span className="w-12 text-sm font-semibold tabular-nums">
+                    <span className="w-12 shrink-0 text-sm font-semibold tabular-nums">
                       {limaTime(a.start)}
                     </span>
-                    <span className="flex-1 truncate text-sm">
+                    <span className="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]">
                       <span className="font-semibold">{a.pet_name}</span> · {a.service_name}
                     </span>
                     <span
                       className={cn(
-                        "rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+                        "shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
                         STATUS_STYLES[a.status],
                       )}
                     >
@@ -187,14 +187,16 @@ export function HomePage() {
                   return (
                     <li key={t.id} className="grid gap-1.5 rounded-2xl bg-sidebar px-3 py-2">
                       <div className="flex items-center justify-between gap-2 text-sm">
-                        <span>
+                        <span className="min-w-0">
                           <PawPrint className="mr-1 inline size-3.5" aria-hidden />
                           <span className="font-semibold">{t.pet_name}</span> · {t.service_name}
                         </span>
                         {t.status === "ready" ? (
                           <Badge variant="soft">Lista para recoger</Badge>
                         ) : (
-                          <span className="text-xs text-muted-foreground">{current?.label}</span>
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {current?.label}
+                          </span>
                         )}
                       </div>
                       <div className="flex gap-1" aria-hidden>
@@ -234,11 +236,11 @@ export function HomePage() {
             <ul className="grid gap-2">
               {low.slice(0, 6).map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
-                  <span className="flex items-center gap-2">
-                    <CircleAlert className="size-4 text-destructive" aria-hidden />
+                  <span className="flex min-w-0 items-center gap-2">
+                    <CircleAlert className="size-4 shrink-0 text-destructive" aria-hidden />
                     {p.name}
                   </span>
-                  <span className="font-semibold text-destructive">
+                  <span className="shrink-0 font-semibold text-destructive">
                     {qty(p.stock)} {p.unit}
                   </span>
                 </li>

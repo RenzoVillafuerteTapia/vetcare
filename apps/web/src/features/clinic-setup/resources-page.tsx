@@ -348,20 +348,22 @@ export function ResourcesPage() {
           </p>
         </EmptyState>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3">
           {resources.data.map((resource) => {
             const summary = scheduleSummary(resource.schedule);
             return (
               <li
                 key={resource.id}
                 className={cn(
-                  "grid content-start gap-2.5 rounded-3xl border border-border/70 bg-card p-4",
+                  "grid min-w-0 content-start gap-2.5 rounded-3xl border border-border/70 bg-card p-4",
                   !resource.active && "bg-sidebar",
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-medium">{resource.name}</h3>
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <h3 className="text-base font-medium [overflow-wrap:anywhere]">
+                      {resource.name}
+                    </h3>
                     <Badge variant="soft">{KIND_LABELS[resource.kind]}</Badge>
                     {resource.active ? null : <Badge>Inactivo</Badge>}
                   </div>
@@ -389,7 +391,7 @@ export function ResourcesPage() {
                 {summary.length === 0 ? (
                   <p className="text-sm text-muted-foreground">Sin horario: no recibe citas.</p>
                 ) : (
-                  <ul className="grid gap-0.5 text-sm text-muted-foreground">
+                  <ul className="grid gap-0.5 text-sm [overflow-wrap:anywhere] text-muted-foreground">
                     {summary.map((line) => (
                       <li key={line}>{line}</li>
                     ))}

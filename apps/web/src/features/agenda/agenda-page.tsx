@@ -274,6 +274,13 @@ export function AgendaPage() {
           scrollTime={hours.slotMinTime}
           businessHours={hours.businessHours}
           slotDuration="00:30:00"
+          // Las citas simultáneas (de distintos recursos) van lado a lado, sin taparse.
+          slotEventOverlap={false}
+          // Las filas llenan el alto del panel: sin franja vacía bajo la última hora. Cada media
+          // hora mide al menos 44 px, así una cita de 15 min tiene alto para una línea legible.
+          expandRows
+          slotMinHeight={44}
+          eventMinHeight={20}
           dayMaxEvents={4}
           eventInteractive
           eventTimeFormat={{ hour: "2-digit", minute: "2-digit", hour12: false }}
@@ -284,11 +291,12 @@ export function AgendaPage() {
               appointment: Appointment;
               owner?: string;
             };
-            // Primero la mascota y su responsable: en una columna angosta es lo que cabe, y la
-            // hora ya la da la posición en la grilla.
+            // La mascota y el servicio en la primera línea y el responsable en la segunda: en una
+            // cita corta o en una columna angosta queda a la vista lo principal, y la hora ya la
+            // da la posición en la grilla.
             return (
               <div
-                className="truncate px-1.5 py-0.5 text-xs leading-tight"
+                className="grid h-full min-w-0 auto-rows-min content-start overflow-hidden px-1.5 py-px text-xs leading-tight"
                 title={[
                   `${limaTime(appointment.start)} – ${limaTime(appointment.end)}`,
                   info.event.title,
@@ -297,8 +305,8 @@ export function AgendaPage() {
                   .filter(Boolean)
                   .join(" · ")}
               >
-                <span>{info.event.title}</span>
-                {owner ? <span className="font-normal"> · {owner}</span> : null}
+                <span className="truncate">{info.event.title}</span>
+                {owner ? <span className="truncate font-normal">{owner}</span> : null}
               </div>
             );
           }}

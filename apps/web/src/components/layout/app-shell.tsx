@@ -148,7 +148,7 @@ export function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-sidebar md:grid md:grid-cols-[16rem_1fr]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-sidebar md:grid md:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="hidden overflow-y-auto p-5 md:flex md:flex-col md:gap-8">
         <Brand className="px-2 pt-1" />
         <Navigation />

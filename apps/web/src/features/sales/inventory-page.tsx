@@ -107,7 +107,7 @@ export function InventoryPage() {
   const value = all.reduce((sum, p) => sum + Number(p.stock) * Number(p.cost_price), 0);
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex flex-col md:h-full md:min-h-[36rem]">
       <PageHeader
         title="Inventario"
         description="Medicamentos, alimentos y accesorios con su stock y precios."
@@ -179,7 +179,7 @@ export function InventoryPage() {
           ) : null}
         </EmptyState>
       ) : (
-        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-1">
+        <div className="-mx-1 px-1 pb-1 md:min-h-0 md:flex-1 md:overflow-y-auto">
           <CatalogGrid label="Productos">
             {pageItems.map((p) => {
               const margin = Number(p.sale_price) - Number(p.cost_price);
